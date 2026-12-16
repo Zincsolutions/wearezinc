@@ -19,7 +19,7 @@ import "@/components/site/case-study.css";
 const PATH = "/work/twiist-hcp";
 const TITLE = "twiist HCP Case Study | Medical Device Website Design | ZINC";
 const DESCRIPTION =
-  "How ZINC planned and designed twiisthcp.com, the healthcare professional website for the twiist automated insulin delivery system: site structure, wireframes, and page design for desktop and mobile on Webflow.";
+  "How ZINC planned and designed twiisthcp.com, the healthcare professional website for the twiist automated insulin delivery system: site structure, wireframes, and page design for desktop and mobile on Webflow Enterprise, with AEO optimization underway.";
 const OG_IMAGE = "https://www.wearezinc.com/work/twiist-hcp/og.jpg";
 
 export const metadata: Metadata = {

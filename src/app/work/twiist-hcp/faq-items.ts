@@ -5,7 +5,7 @@ import type { FaqItem } from "@/components/site/faq";
 export const FAQ_ITEMS: FaqItem[] = [
   {
     q: "What did ZINC do for twiist HCP?",
-    a: "ZINC planned and designed twiisthcp.com, the healthcare professional website for the twiist automated insulin delivery (AID) system from Sequel Med Tech. The work covered a content audit, a new site structure, wireframes, and page designs for desktop and mobile, built on Webflow.",
+    a: "ZINC planned and designed twiisthcp.com, the healthcare professional website for the twiist automated insulin delivery (AID) system from Sequel Med Tech. The work covered a content audit, a new site structure, wireframes, and page designs for desktop and mobile, built on Webflow Enterprise. ZINC is now implementing answer engine optimization (AEO) strategies for the site.",
   },
   {
     q: "Who is the twiist HCP website for?",
@@ -21,7 +21,11 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: "What platform is the twiist HCP website built on?",
-    a: "Webflow. Pages are built from a shared set of sections, so the twiist team can add resources, press releases, and education content without a redesign.",
+    a: "Webflow Enterprise. It gives the twiist team enterprise-grade governance, security, and performance, and pages are built from a shared set of sections, so the twiist team can add resources, press releases, and education content without a redesign.",
+  },
+  {
+    q: "Is ZINC optimizing twiist HCP for AI search?",
+    a: "Yes. ZINC is implementing answer engine optimization (AEO) strategies for twiisthcp.com: clear, direct answers on each page, structured data, and ongoing monitoring of how AI platforms such as ChatGPT, Perplexity, and Google AI Overviews describe twiist. The aim is for healthcare professionals to get accurate answers wherever they ask.",
   },
   {
     q: "Can ZINC design a website for our healthcare or medical device company?",
