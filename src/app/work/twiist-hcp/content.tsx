@@ -9,13 +9,13 @@ import { FAQ_ITEMS } from "./faq-items";
 
 const IMG = "/work/twiist-hcp";
 
-const TAGS = ["Content Audit", "Site Structure", "Wireframes", "Website Design", "Webflow"];
+const TAGS = ["Content Audit", "Site Structure", "Wireframes", "Website Design", "Webflow Enterprise", "AEO"];
 
 const FACTS = [
   { label: "Client", value: "Sequel Med Tech" },
   { label: "Product", value: "twiist AID System" },
   { label: "Audience", value: "Endocrinologists, diabetes educators, practice teams" },
-  { label: "Platform", value: "Webflow" },
+  { label: "Platform", value: "Webflow Enterprise" },
 ];
 
 // The navigation as designed: four questions, each with its own door.
@@ -30,7 +30,7 @@ const SCOPE = [
   { title: "Audit and structure", text: "A full audit of the existing site’s content, then a new sitemap that sorts every page by what a clinician is trying to do." },
   { title: "Wireframes", text: "Every key page worked out in grayscale first, so structure and content were agreed before any visual design." },
   { title: "Page design", text: "Twelve page designs for desktop, with mobile versions, mega menus, and interactive states, inside the twiist brand." },
-  { title: "A system, not just pages", text: "Shared sections for heroes, evidence, steps, FAQs, and safety information, so new pages come together quickly on Webflow." },
+  { title: "A system, not just pages", text: "Shared sections for heroes, evidence, steps, FAQs, and safety information, so new pages come together quickly on Webflow Enterprise." },
 ];
 
 const RELATED = [
@@ -110,8 +110,8 @@ export function TwiistHcpContent() {
       </section>
 
       <InShort>
-        <p><strong>ZINC planned and designed twiisthcp.com, the healthcare professional website for the twiist automated insulin delivery system.</strong> The work covered a content audit, a new site structure, wireframes, and page designs for desktop and mobile, built on Webflow.</p>
-        <p>The site gives clinicians four clear paths: the product, the evidence and education behind it, prescribing, and support.</p>
+        <p><strong>ZINC planned and designed twiisthcp.com, the healthcare professional website for the twiist automated insulin delivery system.</strong> The work covered a content audit, a new site structure, wireframes, and page designs for desktop and mobile, built on Webflow Enterprise.</p>
+        <p>The site gives clinicians four clear paths: the product, the evidence and education behind it, prescribing, and support. ZINC is now implementing answer engine optimization (AEO) strategies so those answers also surface in AI search.</p>
       </InShort>
 
       {/* Gallery 1: structure first, then the designed pages */}
@@ -238,6 +238,22 @@ export function TwiistHcpContent() {
                 </li>
               ))}
             </ul>
+          </div>
+        </div></div>
+      </section>
+
+      {/* Ongoing: AEO */}
+      <section className="cs-story cs-story--aeo">
+        <div className="padding-global"><div className="container-large">
+          <div className="cs-story_grid">
+            <div data-reveal="">
+              <div className="text-style-tagline cs-tagline">&gt; In progress &lt;</div>
+              <h2 className="heading-style-h3">Next: found in AI answers</h2>
+            </div>
+            <div className="cs-story_text" data-reveal="" style={{ "--i": 1 } as CSSProperties}>
+              <p>Clinicians now ask AI assistants the same questions they bring to the site. So the work continues past launch: ZINC is implementing answer engine optimization (AEO) strategies across twiisthcp.com.</p>
+              <p>That means direct, well-structured answers on each page, structured data that tells machines what every page covers, and ongoing monitoring of how AI platforms describe twiist. Webflow Enterprise gives the team the governance and performance to keep making those changes at scale.</p>
+            </div>
           </div>
         </div></div>
       </section>
