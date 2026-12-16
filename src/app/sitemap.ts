@@ -24,6 +24,7 @@ const COMPONENT_ROUTES: Record<string, string> = {
   "solutions/framer-ai-website-migration": "2026-10-15",
   "solutions/ai-built-website-cleanup": "2026-10-15",
   "solutions/ai-shopping-readiness": "2026-10-20",
+  "work/twiist-hcp": "2026-12-15",
   "migration-planner": "2026-10-15",
   "free-website-assessment": "2026-10-15",
   glossary: "2026-10-15",

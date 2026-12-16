@@ -1,0 +1,218 @@
+/* Case study pages (/work/*), Dec 2026. Media-led: big frames of the work,
+   short copy. Layout follows the Pivot and Growth99 pages (hero, title +
+   tags, bento galleries, split narrative, related work). Each page sets its
+   own palette through the --cs-* variables on .cs-page. */
+
+.cs-page {
+  --cs-deep: #062a40;      /* hero and structure band */
+  --cs-mid: #0b8497;
+  --cs-tint: #eaf6f8;      /* light tile background */
+  --cs-accent: #e6398b;    /* client accent, used sparingly */
+  --cs-line: rgba(22, 22, 22, 0.1);
+  --cs-muted: #5f5f5f;
+  --cs-radius: 0.75rem;
+  --cs-ease: var(--zinc-ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+.cs-page img { display: block; max-width: 100%; height: auto; }
+.cs-page :where(ul, ol, dl, dd, figure) { margin: 0; padding: 0; list-style: none; }
+.cs-tagline { justify-content: flex-start; margin-bottom: 0.75rem; }
+
+/* ---------- device frames ---------- */
+.cs-browser {
+  background: #fff;
+  border-radius: 0.625rem;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(6, 42, 64, 0.08), 0 1.5rem 3.5rem -1rem rgba(6, 42, 64, 0.35);
+}
+.cs-browser_bar { display: flex; gap: 0.3125rem; align-items: center; height: 1.5rem; padding: 0 0.625rem; background: #f1f3f4; border-bottom: 1px solid rgba(0, 0, 0, 0.06); }
+.cs-browser_bar span { width: 0.4375rem; height: 0.4375rem; border-radius: 50%; background: #cfd4d8; }
+.cs-browser_view { aspect-ratio: 16 / 11; overflow: hidden; }
+.cs-browser_view img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+
+.cs-phone {
+  width: 100%;
+  padding: 0.375rem;
+  border-radius: 1.75rem;
+  background: #10202c;
+  box-shadow: 0 1px 2px rgba(6, 42, 64, 0.1), 0 1.5rem 3rem -1rem rgba(6, 42, 64, 0.45);
+}
+.cs-phone_view { aspect-ratio: 9 / 19; overflow: hidden; border-radius: 1.4rem; background: #fff; }
+.cs-phone_view img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+
+/* Hovering a frame scrolls the page inside it. Mouse only. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cs-browser_view img, .cs-phone_view img { transition: object-position 900ms var(--cs-ease); }
+  .cs-tile .cs-browser:hover .cs-browser_view img { object-position: 50% 55%; transition-duration: 5s; transition-timing-function: ease-in-out; }
+  .cs-tile .cs-phone:hover .cs-phone_view img { object-position: 50% 45%; transition-duration: 5s; transition-timing-function: ease-in-out; }
+}
+
+/* ---------- hero ---------- */
+.cs-hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 90% at 85% 10%, rgba(21, 178, 196, 0.55), transparent 70%),
+    radial-gradient(50% 70% at 0% 100%, rgba(230, 57, 139, 0.16), transparent 70%),
+    linear-gradient(160deg, var(--cs-deep) 20%, var(--cs-mid) 100%);
+}
+.cs-hero_stage {
+  position: relative;
+  width: min(100% - 2.5rem, 72rem);
+  margin: 0 auto;
+  padding-top: clamp(3rem, 7vw, 6rem);
+  height: clamp(20rem, 46vw, 40rem);
+}
+.cs-hero_browser { width: 82%; margin: 0 auto 0 4%; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.cs-hero_browser .cs-browser_view { aspect-ratio: 16 / 10.5; }
+.cs-hero_phone { position: absolute; right: 2%; top: clamp(5rem, 13vw, 11rem); width: 19%; }
+@media (prefers-reduced-motion: no-preference) {
+  .cs-hero_browser { animation: cs-rise 900ms var(--cs-ease) both; }
+  .cs-hero_phone { animation: cs-rise 900ms var(--cs-ease) 120ms both; }
+  @keyframes cs-rise { from { opacity: 0; transform: translate3d(0, 2rem, 0); } to { opacity: 1; transform: none; } }
+}
+
+/* ---------- title + intro ---------- */
+.cs-intro { padding: 4.5rem 0 3.5rem; }
+.cs-intro_grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem 5rem; align-items: start; }
+.cs-title { margin: 0; text-transform: none; }
+.cs-kicker { margin: 0.75rem 0 1.5rem; font-size: 1.25rem; line-height: 1.4; color: var(--cs-muted); }
+.cs-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cs-tag { padding: 0.25rem 0.625rem; background: var(--gray-100, #f4f4f4); font-size: 0.875rem; font-weight: 600; line-height: 1.5; }
+.cs-intro_text p { margin: 0 0 1.125rem; font-size: 1.125rem; line-height: 1.6; }
+.cs-page .cs-live.button.is-link { display: inline-flex; width: auto; justify-content: flex-start; margin-top: 0.5rem; padding-left: 0; }
+.cs-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2rem; margin-top: 3.5rem; padding-top: 1.75rem; border-top: 1px solid var(--cs-line); }
+.cs-fact dt { margin-bottom: 0.375rem; font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cs-muted); }
+.cs-fact dd { font-weight: 600; line-height: 1.4; }
+
+/* ---------- galleries ---------- */
+.cs-gallery { padding: 4rem 0; }
+.cs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.cs-tile { position: relative; min-width: 0; border-radius: var(--cs-radius); overflow: hidden; background: var(--gray-100, #f4f4f4); }
+.cs-tile--wide { grid-column: 1 / -1; }
+.cs-tile figcaption { padding: 1rem 1.25rem 1.125rem; font-size: 0.9375rem; text-align: left; color: var(--cs-muted); }
+.cs-tile--half { display: flex; flex-direction: column; padding: 2.5rem 2.5rem 0; }
+.cs-tile--half > .cs-browser, .cs-tile--half > .cs-shot { flex: 1 1 auto; }
+.cs-tile--half figcaption { padding: 1.125rem 0 1.25rem; }
+.cs-tile--half > .cs-browser { box-shadow: 0 1px 2px rgba(6, 42, 64, 0.08), 0 1rem 2.5rem -1rem rgba(6, 42, 64, 0.25); }
+.cs-tile--tint { background: var(--cs-tint); }
+.cs-shot { display: flex; align-items: center; }
+.cs-shot img { width: 100%; border-radius: 0.5rem; box-shadow: 0 1px 2px rgba(6, 42, 64, 0.06), 0 1rem 2.5rem -1rem rgba(6, 42, 64, 0.25); }
+
+/* Wireframe behind, final design in front */
+.cs-pair { position: relative; aspect-ratio: 16 / 13; }
+.cs-pair_wire, .cs-pair_final { position: absolute; width: 68%; }
+.cs-pair_wire { left: 0; top: 1rem; }
+.cs-pair_final { right: 0; bottom: 0; z-index: 1; }
+.cs-pair_wire .cs-browser { box-shadow: 0 1px 2px rgba(6, 42, 64, 0.08), 0 0.75rem 1.5rem -0.75rem rgba(6, 42, 64, 0.2); }
+.cs-pair_label { position: absolute; top: -0.75rem; left: 0.875rem; z-index: 2; padding: 0.1875rem 0.625rem; border-radius: 999px; background: #fff; border: 1px solid var(--cs-line); font-size: 0.75rem; font-weight: 600; line-height: 1.5; color: var(--cs-muted); }
+.cs-pair_label.is-final { background: var(--cs-accent); border-color: var(--cs-accent); color: #fff; }
+
+.cs-tile--fan {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; align-items: start;
+  padding: 4rem 3rem 0; max-height: 36rem;
+  background: linear-gradient(180deg, var(--cs-tint), #d5eef2);
+}
+.cs-tile--fan .cs-browser_view { aspect-ratio: 16 / 26; }
+.cs-tile--fan .cs-browser { margin-top: 3rem; }
+.cs-tile--fan .cs-browser.is-raised { margin-top: 0; }
+
+/* Whole phones, never cropped by the tile; the 9:16 screen ends each page
+   at a clean break below its hero. */
+.cs-tile--phones {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 14.5rem)); justify-content: center; gap: 3.5rem; align-items: center;
+  padding: 4rem 2rem;
+  background:
+    radial-gradient(50% 80% at 80% 0%, rgba(21, 178, 196, 0.5), transparent 70%),
+    linear-gradient(160deg, var(--cs-deep) 20%, var(--cs-mid) 100%);
+}
+.cs-tile--phones .cs-phone_view { aspect-ratio: 9 / 16; }
+.cs-tile--phones .cs-phone.is-raised { transform: translateY(-1.25rem); }
+.cs-tile--phones .cs-phone:not(.is-raised) { transform: translateY(1.25rem); }
+
+/* ---------- narrative ---------- */
+.cs-story { padding: 4.5rem 0; }
+.cs-story_grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 2rem 5rem; align-items: start; }
+.cs-story_grid h2 { margin: 0; }
+.cs-story_text p { margin: 0 0 1.125rem; font-size: 1.0625rem; line-height: 1.65; }
+.cs-story_text p:last-child { margin-bottom: 0; }
+.cs-story_aside { margin: 1.25rem 0 0; color: var(--cs-muted); line-height: 1.6; }
+.cs-scope { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.5rem; }
+.cs-scope_item { padding: 1.5rem 0; border-top: 1px solid var(--cs-line); }
+/* the archetype CSS gives every li a check icon */
+.cs-page li { background-image: none; }
+.cs-scope_title { margin: 0 0 0.5rem; font-size: 1.125rem; font-weight: 600; line-height: 1.3; }
+.cs-scope_item p { margin: 0; color: var(--cs-muted); line-height: 1.6; }
+
+/* ---------- site structure ---------- */
+.cs-structure { padding: 5.5rem 0; background: var(--cs-deep); color: #fff; }
+.cs-structure .padding-global { color: inherit; }
+.cs-structure_head { max-width: 44rem; margin-bottom: 3rem; }
+.cs-structure_head h2 { margin: 0 0 1rem; color: #fff; }
+.cs-structure_head p { margin: 0; color: rgba(255, 255, 255, 0.78); }
+.cs-structure .cs-tagline { color: rgba(255, 255, 255, 0.7); }
+.cs-structure_grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.cs-door { padding: 1.5rem 1.5rem 1.75rem; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: var(--cs-radius); background: rgba(255, 255, 255, 0.04); }
+.cs-door_num { margin-bottom: 2.5rem; font-family: var(--font-geist-mono), "Geist Mono", monospace; font-size: 0.8125rem; color: rgba(255, 255, 255, 0.55); }
+.cs-door_name { margin: 0 0 0.375rem; font-size: 1.375rem; font-weight: 600; line-height: 1.2; color: #fff; }
+.cs-door_job { margin: 0 0 1.5rem; color: #7fdbe6; line-height: 1.4; }
+.cs-door_pages li { padding: 0.5rem 0; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.9375rem; color: rgba(255, 255, 255, 0.85); }
+.cs-structure_cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 1.75rem; color: rgba(255, 255, 255, 0.78); }
+.cs-pill { display: inline-flex; padding: 0.4375rem 1rem; border-radius: 999px; background: var(--cs-accent); color: #fff; font-size: 0.875rem; font-weight: 600; }
+
+/* ---------- related work ---------- */
+.cs-related { padding: 5rem 0 4rem; border-top: 1px solid var(--cs-line); }
+.cs-related_head { margin-bottom: 2.5rem; }
+.cs-related_head h2 { margin: 0; }
+.cs-related_grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 2rem; }
+.cs-related_item { display: block; color: inherit; text-decoration: none; }
+.cs-related_image { aspect-ratio: 16 / 10; margin-bottom: 1.25rem; overflow: hidden; border-radius: var(--cs-radius); background: var(--gray-100, #f4f4f4); }
+.cs-related_image img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--cs-ease); }
+.cs-related_item h3 { margin: 0 0 0.5rem; }
+.cs-page .cs-related_item .button.is-link { display: inline-flex; width: auto; padding-left: 0; justify-content: flex-start; }
+.cs-related_item p { margin: 0 0 1rem; }
+.cs-related_item .cs-tags { margin-bottom: 1rem; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cs-related_item:hover .cs-related_image img { transform: scale(1.03); }
+}
+.cs-related_item:hover .button.is-link { color: var(--orange, #ff5b19); }
+.cs-related_all { display: flex; justify-content: center; margin-top: 3rem; }
+
+/* ---------- closing CTA ---------- */
+.cs-cta { padding: 2rem 0 6rem; }
+.cs-cta_inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem 3rem; padding-top: 4rem; border-top: 1px solid var(--cs-line); }
+.cs-cta_inner > div:first-child { flex: 1 1 28rem; }
+.cs-cta_inner h2 { margin: 0 0 0.75rem; }
+.cs-cta_inner p { margin: 0; max-width: 36rem; }
+.cs-cta_buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* ---------- responsive ---------- */
+@media screen and (max-width: 991px) {
+  .cs-intro_grid, .cs-story_grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .cs-structure_grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-tile--fan { padding: 3rem 1.5rem 0; gap: 1rem; }
+  .cs-tile--phones { gap: 1.5rem; padding: 3.5rem 1.5rem; }
+  .cs-tile--half { padding: 1.5rem 1.5rem 0; }
+}
+@media screen and (max-width: 767px) {
+  .cs-hero_stage { height: 62vw; padding-top: 2.5rem; }
+  .cs-hero_browser { width: 88%; margin-left: 0; }
+  .cs-hero_phone { width: 24%; right: 0; top: 22vw; }
+  .cs-phone { border-radius: 1.1rem; padding: 0.25rem; }
+  .cs-phone_view { border-radius: 0.9rem; }
+  .cs-intro { padding: 3rem 0 2.5rem; }
+  .cs-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 2.5rem; }
+  .cs-gallery { padding: 2.5rem 0; }
+  .cs-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .cs-tile--half { grid-column: 1 / -1; }
+  .cs-tile--fan { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 24rem; }
+  .cs-tile--fan .cs-browser:last-child { display: none; }
+  .cs-tile--phones { padding: 2.25rem 0.75rem; gap: 0.625rem; }
+  .cs-tile--phones .cs-phone.is-raised { transform: translateY(-0.625rem); }
+  .cs-tile--phones .cs-phone:not(.is-raised) { transform: translateY(0.625rem); }
+  .cs-story { padding: 3rem 0; }
+  .cs-scope { grid-template-columns: minmax(0, 1fr); }
+  .cs-structure { padding: 3.5rem 0; }
+  .cs-structure_grid, .cs-related_grid { grid-template-columns: minmax(0, 1fr); }
+  .cs-door_num { margin-bottom: 1.25rem; }
+  .cs-cta_inner { padding-top: 3rem; }
+}
