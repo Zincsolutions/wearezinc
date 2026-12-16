@@ -9,7 +9,7 @@ import { FAQ_ITEMS } from "./faq-items";
 
 const IMG = "/work/twiist-hcp";
 
-const TAGS = ["Content Audit", "Site Structure", "Wireframes", "Website Design", "Webflow Enterprise", "AEO"];
+const TAGS = ["Website Design", "Webflow Enterprise", "Salesforce Integration", "AEO Optimization"];
 
 const FACTS = [
   { label: "Client", value: "Sequel Med Tech" },
