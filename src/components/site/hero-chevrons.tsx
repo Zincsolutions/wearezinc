@@ -71,7 +71,8 @@ function chevronPath(cx: number, cy: number, s: number, dir: 1 | -1) {
 function clearFraction(width: number) {
   if (width >= 992) return 0.55;
   if (width >= 768) return 0.76;
-  return 0.68;
+  if (width >= 600) return 0.72;
+  return 0.82; // phones: the copy fills most of the width
 }
 
 export function HeroChevrons({ className = "" }: { className?: string }) {

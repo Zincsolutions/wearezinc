@@ -178,7 +178,7 @@ export function EcomContent() {
                 <div className="margin-bottom margin-small"><h2 className="heading-style-h2">Let’s find your next step.</h2></div>
                 <div className="margin-bottom margin-small"><p className="text-size-medium">Tell us about your store and what you want to change. We’ll come back with a recommendation, whether that is a focused fix, a new integration, or a larger project.</p></div>
                 <ul role="list" className="layout19_list">
-                  <li className="layout19_item"><p>A senior team with over 25 years of brand and commerce experience.</p></li>
+                  <li className="layout19_item"><p>A senior team with 25+ years of brand and commerce experience.</p></li>
                   <li className="layout19_item"><p>Scope and costs agreed before any work starts.</p></li>
                   <li className="layout19_item"><p>Only interested in AI shopping? <a href={`${AI_SHOPPING_PATH}#assessment`}>Get the free AI shopping check</a>.</p></li>
                 </ul>

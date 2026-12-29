@@ -210,7 +210,7 @@ export function DispatchContent() {
               <div className="layout207_content-right">
                 <div className="margin-bottom margin-xsmall"><div className="text-style-tagline">&gt; Why ZINC &lt;</div></div>
                 <div className="margin-bottom margin-small"><h2 className="heading-style-h2">New technology. Experienced judgment.</h2></div>
-                <div className="margin-bottom margin-small"><p className="text-size-medium">ZINC has spent more than 25 years helping companies make business, brand, creative, and technology decisions that show up in the real world. AI-native websites are a new operating model, but the questions behind a successful website have not disappeared.</p></div>
+                <div className="margin-bottom margin-small"><p className="text-size-medium">ZINC has spent 25+ years helping companies make business, brand, creative, and technology decisions that show up in the real world. AI-native websites are a new operating model, but the questions behind a successful website have not disappeared.</p></div>
                 <p className="text-size-medium">We help leadership teams decide what should change, what should stay, what the website needs to do for the business, and how the team should run it after launch. Then our strategists, designers, developers, and AI specialists put that decision into practice.</p>
               </div>
               <div className="layout207_content-right">
