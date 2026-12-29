@@ -1397,7 +1397,7 @@ margin: 0rem !important;
     mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 100%);
   }
   .heading-style-h1.is-home.hero-banner__headline { font-size: 3.25rem; }
-  .text-size-medium.hero-subtext.hero-banner__subtext { font-size: 1rem; margin-top: 1.5rem; }
+  .text-size-medium.hero-subtext.hero-banner__subtext { max-width: 26rem; font-size: 1rem; margin-top: 1.5rem; }
   .button-group.hero-banner__actions { flex-direction: column; align-items: center; gap: 1rem; }
 }
 @media screen and (max-width: 479px) {

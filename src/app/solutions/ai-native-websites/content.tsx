@@ -188,7 +188,7 @@ export function OverviewContent() {
             <div className="layout249_component">
               <Intro tagline="Ready for your team to use" heading="Your team. Our team. Or both." text="We configure your website, connect Dispatch, and guide your team through its first AI-assisted changes. Continue independently, collaborate with ZINC, or have us handle ongoing work." />
               <div className="offering-pair" data-reveal="" style={{ marginTop: 0 }}>
-                <div><h3 className="heading-style-h4"><strong>An experienced partner.</strong></h3><p>Bring over 25 years of ZINC’s strategy, brand, and website experience to your next move.</p></div>
+                <div><h3 className="heading-style-h4"><strong>An experienced partner.</strong></h3><p>Bring 25+ years of ZINC’s strategy, brand, and website experience to your next move.</p></div>
                 <div><h3 className="heading-style-h4"><strong>Room to keep growing.</strong></h3><p>Work with us on content, campaigns, SEO and AEO, and improvements that help turn visits into opportunities.</p></div>
               </div>
               <p className="offering-bottomline">Starting fresh or already running a code-based site? We also design new AI-native websites and integrate agents and Dispatch into compatible sites.</p>

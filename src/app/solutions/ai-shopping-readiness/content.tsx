@@ -1,3 +1,4 @@
+import Link from "next/link";
 // AI Shopping Readiness, split out of E-commerce Acceleration on Oct 20,
 // 2026 so the featured Solutions menu item opens a real page instead of an
 // anchor. Carries the AI shopping material from the Sept 27 brief and the
@@ -165,7 +166,7 @@ export function AiShoppingContent() {
           <div className="layout249_component">
             <Intro tagline="Why ZINC" heading="Commerce experience, applied to a new kind of shopper." text="The things that win over an AI assistant, clear products and an easy path to buy, are the things good stores have always needed. We bring both sides." />
             <Cards items={[
-              { title: "Over 25 years of experience.", text: "We have designed, built, and grown brands and online stores since long before assistants started shopping, so the fundamentals come first." },
+              { title: "25+ years of experience.", text: "We have designed, built, and grown brands and online stores since long before assistants started shopping, so the fundamentals come first." },
               { title: "An honest diagnostic.", text: "We tell you what Shopify already handles, so you only invest in what your store actually needs." },
               { title: "AI with approval built in.", text: "AI drafts product content, catalog fixes, and reports. Your team reviews and approves before anything reaches customers." },
             ]} />
@@ -202,13 +203,13 @@ export function AiShoppingContent() {
             <div className="blog38_list-wrapper w-dyn-list"><div role="list" className="blog38_list w-dyn-items">
               {POSTS.map((p) => (
                 <div key={p.href} role="listitem" className="blog38_item w-dyn-item">
-                  <a href={p.href} className="blog38_item-link w-inline-block">
+                  <Link href={p.href} className="blog38_item-link w-inline-block">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <div className="margin-bottom margin-small"><div className="blog38_image-wrapper"><img loading="lazy" src={p.img} alt={p.alt} className="blog38_image" /></div></div>
                     <div className="margin-bottom margin-xxsmall"><h3 className="heading-style-h5">{p.title}</h3></div>
                     <div className="text-size-regular">{p.text}</div>
                     <div className="margin-top margin-small"><div className="button-group"><div className="button is-link is-icon"><div>Read more</div><ArrowIcon /></div></div></div>
-                  </a>
+                  </Link>
                 </div>
               ))}
             </div></div>

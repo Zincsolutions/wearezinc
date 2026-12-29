@@ -137,7 +137,7 @@ export function AssessmentContent() {
           <div className="assessment-proof" data-reveal="">
             <blockquote className="assessment-proof_quote">
               <p className="heading-style-h4">“ZINC helped us rethink how our website drives growth. Their AI-powered approach transformed our content and visibility, delivering measurable gains in both traffic and qualified leads.”</p>
-              <footer><strong>Robert Brown</strong>, President, OMNIMED</footer>
+              <footer><strong>Robert Brown</strong>, President, Co-founder, OMNIMED</footer>
             </blockquote>
             <div className="assessment-proof_facts">
               <div><span className="assessment-proof_num">25+</span><span>years building websites</span></div>

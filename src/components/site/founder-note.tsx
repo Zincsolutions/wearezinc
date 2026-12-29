@@ -17,7 +17,7 @@ export function FounderNote() {
           <div className="founder-note_body" data-reveal="">
             <h2 id="founder-note-heading" className="heading-style-h2">AI can build your website in an afternoon. It cannot tell you what to say.</h2>
             <p className="text-size-medium">Speed is no longer an advantage. Everyone has it now. What sets a company apart is knowing what to build, what to keep, and what your customers actually need to hear. That has always been the hard part, and it still is.</p>
-            <p className="text-size-medium">For more than 25 years, ZINC has helped companies make those calls. Today we pair that judgment with AI that does the heavy lifting, on websites your own team can run by asking. You stay at the helm. We stay right beside you.</p>
+            <p className="text-size-medium">For 25+ years, ZINC has helped companies make those calls. Today we pair that judgment with AI that does the heavy lifting, on websites your own team can run by asking. You stay at the helm. We stay right beside you.</p>
             <div className="founder-note_sign">
               <img src="/team/jim-zaslaw.jpg" alt="Jim Zaslaw" width={64} height={64} loading="lazy" className="founder-note_photo" />
               <div>
